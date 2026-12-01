@@ -158,10 +158,11 @@ decides.
 
 | Code | Meaning |
 | ---- | ------- |
-| 0 | Success: report written, no gate tripped (`compare` always exits 0) |
-| 1 | `--fail-on` threshold reached, or a usage/IO error (bad root, unwritable report, failed fix step) |
-| 2 | `explain`: finding id not found; invalid flag values (argparse usage error) |
-| 3 | `fix`: no supported automatic fix for the finding |
+| 0 | Success: report written, no gate tripped (`compare` always exits 0); `policy`: the check passed (or enforcement is off) |
+| 1 | `--fail-on` threshold reached, a blocking `policy` rule, or a usage/IO error (bad root, unwritable report, failed fix step) |
+| 2 | `explain`: finding id not found; `policy`: a broken or missing policy file; invalid flag values (argparse usage error) |
+| 3 | `fix`: no supported automatic fix for the finding; `policy`: a scan that cannot be read or has no root |
+| 4 | `policy`: strict enforcement with rules in status unknown |
 
 ## audit vs policy
 

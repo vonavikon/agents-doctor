@@ -77,7 +77,7 @@ from pathlib import Path
 from .. import get_adapter
 from ..base import HarnessContext
 
-# repository root (…/workspace-audit) reached from this file:
+# repository root reached from this file:
 # conformance/ harness/ scripts/ agents-doctor/ skills/ <repo>
 REPO_ROOT = Path(__file__).resolve().parents[5]
 DEFAULT_FIXTURES = REPO_ROOT / 'tests' / 'conformance'

@@ -37,7 +37,7 @@ Two layers, three planes:
 
 Inside the deterministic layer:
 
-- **Harness intelligence** — a registry of adapters, one per environment. Each adapter knows its markers, instruction-loading rules, config files and structure expectations, and feeds the same nine gates ([adapter guide](docs/ADAPTER-GUIDE.md), [support matrix](docs/HARNESS-MATRIX.md)). Detection is honest: a marker plus recent activity reads as detected; one stale file reads as possible, never as proof of use.
+- **Harness intelligence** — a registry of adapters, one per environment. Each adapter knows its markers, instruction-loading rules, config files and structure expectations, and feeds the same nine gates ([adapter guide](docs/ADAPTER-GUIDE.md), [support matrix](docs/HARNESS-MATRIX.md)). The scanner keeps its own tables for Z Code, Claude Code and Codex (home-dir markers, project dirs, config file names) and the Codex chain budget. Detection is honest: a marker plus recent activity reads as detected; one stale file reads as possible, never as proof of use.
 - **Instruction intelligence** — `simulate` shows which instruction files each harness would actually load for a directory (a model of the documented rules, labelled as such), what stays unloaded and why, and where two active sources contradict each other. Cross-harness differences are reported as divergence (warn), never as errors — they may be intentional.
 - **Local web UI** — `agents_doctor.py ui` opens a visual explorer on 127.0.0.1: overview, lazy file tree with per-directory problem counts, findings table, masked file previews, TreeMap, instruction simulation and scan comparison. Read-only; fixes are planned there and applied only via the CLI. The explorer follows the appearance of the system, light or dark.
 

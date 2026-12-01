@@ -6,6 +6,21 @@ follow semantic versioning.
 
 ## [Unreleased]
 
+### Documentation
+
+- The README and `docs/architecture.md` no longer describe the core as
+  free of harness knowledge: `audit_scan.py`, `enrich.py` and `gates.py`
+  ask the registry for detection and validation, and keep built-in
+  tables for Z Code, Claude Code and Codex plus the 32 768-byte Codex
+  chain budget.
+- The exit code table in `docs/ci-integration.md` lists the `policy`
+  contract codes: 1 a blocking rule, 2 a broken or missing policy file,
+  3 a scan that cannot be read or has no root, 4 strict enforcement
+  with rules in status unknown.
+- `docs/cli.md` and `docs/configuration.md` give `fix` its fourth exit
+  code: 3, no supported automatic fix (a fid not found in the scan
+  included); exit 2 is the argparse usage error.
+
 ## [3.2.0] - 2026-11-28
 
 The visual explorer in the look of a native macOS application, and six
