@@ -8,7 +8,7 @@ scanner sets the one environment variable it needs itself
 (`GIT_OPTIONAL_LOCKS=0` for every git call), so the audit cannot refresh
 or modify a git index.
 
-The file supports three tables; every key is optional and the whole file
+The file supports five tables; every key is optional and the whole file
 is optional:
 
 ```toml
@@ -59,6 +59,19 @@ skipped with a reason in the scan's `plugins` section; it cannot crash
 the audit. The plugin runs with the scanner's own privileges — list
 only code you trust.
 
+A fifth table feeds the policy engine:
+
+```toml
+[policy]
+exceptions = { POL-MCP-ALLOWLIST = "local development environment" }
+files = ["team.yml"]
+```
+
+`exceptions` maps rule ids to a written reason (mandatory: an
+exception without one warns), `files` lists workspace-level policy
+YAML files layered on top of `--policy`. See
+[policies.md](policies.md).
+
 Optional Python packages change behaviour when present: PyYAML enables
 full frontmatter parsing (without it the flat fallback parser reports
 unparseable frontmatter as `unknown`, never as ok); jsonschema enables
@@ -86,11 +99,12 @@ Command line entry (`skills/agents-doctor/scripts/agents_doctor.py`):
 | `audit` | `[path]`, `--focus security\|structure\|agents`, `--report md\|sarif\|both`, `--deep`, `--home <dir>`, `--baseline <scan.json>`, `--out <file>` | Run the scanner and produce the report. `--focus` narrows the report to that gate group (the scan itself stays full). `--report` selects markdown, SARIF or both. |
 | `compare` | `<scan.json> --baseline <old scan.json>` | Print the NEW / RESOLVED / PERSISTING / CHANGED diff of fingerprinted findings. |
 | `explain` | `<scan.json> <fid>` | Print one typed finding with evidence and recommendation. Exit 2 when the fid does not exist. |
-| `fix` | `<scan.json> --fid <fid> [--apply]` | Plan a remediation for one finding. Plan-only by default; `--apply` executes it. Exit 2 when the fid does not exist. |
+| `fix` | `<scan.json> --fid <fid> [--apply]` | Plan a remediation for one finding. Plan-only by default; `--apply` executes it. Exit 3 when the fid does not exist or has no supported automatic fix. |
 
 Exit codes of the command line: 0 success, 1 findings present or a failed
-check (where the subcommand expresses one), 2 requested object not found.
-See [cli.md](cli.md) for examples.
+check (where the subcommand expresses one), 2 requested object not found
+(`explain`) or bad usage, 3 `fix`: no supported automatic fix or fid not
+found. See [cli.md](cli.md) for examples.
 
 ## Thresholds
 

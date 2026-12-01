@@ -24,8 +24,12 @@ locks expected results and compares the scanner's actual JSON against them.
 Since v2.0 the deterministic layer is organized in three planes:
 
 1. **Core** (`audit_scan.py`, `enrich.py`, `gates.py`): the walk, the
-   fact collection and the nine gates. Harness-agnostic by contract —
-   it asks the registry, never a hardcoded environment.
+   fact collection and the nine gates. It asks the registry for
+   detection, adapter validation and instruction conflicts, and keeps
+   built-in knowledge of three environments — Z Code, Claude Code and
+   Codex: `HARNESS`, `HARNESS_DIRS`, `CONFIG_NAMES`, the project dir
+   names, and the 32 768-byte Codex chain budget. The other
+   environments reach it only through their adapters.
 2. **Harness intelligence** (`harness/`): the registry, one adapter per
    environment (Claude Code, Codex, Cursor, Gemini CLI, OpenCode,
    GitHub Copilot, Windsurf, Z Code), the detection engine and the

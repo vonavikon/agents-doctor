@@ -194,7 +194,8 @@ Prints the remediation plan. `--apply` executes it after an interactive
 confirmation (moves to `.agents-doctor-trash/`, never deletes). Run an
 audit again afterwards for the before/after report.
 
-Exit codes: 0 success, 1 error, 2 not found or bad usage.
+Exit codes: 0 success, 1 error, 2 bad usage, 3 no supported automatic
+fix or fid not found.
 
 ## Report writer: report_generator.py
 
@@ -244,7 +245,8 @@ python skills/agents-doctor/scripts/remediate.py <scan.json>
 Plans remediations for findings with `autofix_available: true` (one, with
 `--fid`; all, without). Plan-only unless `--apply` is given; applied moves
 go to `.agents-doctor-trash/`. Exit 0 plan ready (or applied), 1 a
-planned step failed, 2 fid not found.
+planned step failed, 2 bad usage, 3 no supported automatic fix or fid
+not found.
 
 ## Tools
 
